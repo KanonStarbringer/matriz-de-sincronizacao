@@ -1,0 +1,5 @@
+Norte separado B =  30 dias:   72 binárias navio×bloco ( 18 = 1)  LP =  56.1956  OPTIMAL    18 s
+Norte separado B =  15 dias:  144 binárias navio×bloco ( 30 = 1)  LP =  65.0000  OPTIMAL    12 s
+Norte separado B =  10 dias:  216 binárias navio×bloco ( 44 = 1)  LP =  65.4615  OPTIMAL    11 s
+Norte separado B =   5 dias:  432 binárias navio×bloco ( 82 = 1)  LP =  66.4885  OPTIMAL    12 s
+Norte separado B =   1 dias: 2160 binárias navio×bloco (396 = 1)  LP =  70.0000  OPTIMAL    10 s

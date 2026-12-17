@@ -1,0 +1,25 @@
+Arcos: 54453 | Variáveis: 55173 | Restrições: 9329
+perto_troca_norte_sul_Fragata_A: cobertura ponderada 70, 74 trânsitos
+perto_troca_sul_norte_Fragata_A: cobertura ponderada 92, 75 trânsitos
+perto_base_Base_Natal_Fragata_A: cobertura ponderada 86, 74 trânsitos
+perto_troca_norte_sul_Fragata_B: cobertura ponderada 70, 77 trânsitos
+perto_troca_sul_norte_Fragata_B: cobertura ponderada 98, 77 trânsitos
+perto_reparo_ini_Fragata_B: cobertura ponderada 70, 76 trânsitos
+perto_reparo_fim_Fragata_B: cobertura ponderada 95, 76 trânsitos
+perto_base_Base_Natal_Fragata_B: cobertura ponderada 113, 74 trânsitos
+perto_troca_norte_sul_Corveta_A: cobertura ponderada 107, 79 trânsitos
+perto_troca_sul_norte_Corveta_A: cobertura ponderada 70, 75 trânsitos
+perto_reparo_ini_Corveta_A: cobertura ponderada 104, 79 trânsitos
+perto_reparo_fim_Corveta_A: cobertura ponderada 78, 78 trânsitos
+perto_base_Base_Rio_Corveta_A: cobertura ponderada 112, 75 trânsitos
+perto_troca_norte_sul_NPa_A: cobertura ponderada 70, 76 trânsitos
+perto_troca_sul_norte_NPa_A: cobertura ponderada 70, 77 trânsitos
+perto_base_Base_Belém_NPa_A: cobertura ponderada 93, 77 trânsitos
+perto_troca_norte_sul_NPa_B: cobertura ponderada 98, 76 trânsitos
+perto_troca_sul_norte_NPa_B: cobertura ponderada 98, 74 trânsitos
+perto_base_Base_Natal_NPa_B: cobertura ponderada 108, 73 trânsitos
+perto_troca_norte_sul_NaPaOc_A: cobertura ponderada 102, 74 trânsitos
+perto_troca_sul_norte_NaPaOc_A: cobertura ponderada 121, 75 trânsitos
+perto_reparo_ini_NaPaOc_A: cobertura ponderada 160, 75 trânsitos
+perto_reparo_fim_NaPaOc_A: cobertura ponderada 70, 74 trânsitos
+perto_base_Base_Rio_NaPaOc_A: cobertura ponderada 127, 76 trânsitos

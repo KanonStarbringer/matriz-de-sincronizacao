@@ -1,0 +1,15 @@
+*.aux
+*.log
+*.blg
+*.bbl
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+artigo/word/build/
+node_modules/
+*.zip
+!**/resultados/**/*.log
+!variantes/**/*.log
+!prova/**/*.log

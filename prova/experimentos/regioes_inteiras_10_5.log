@@ -1,0 +1,11 @@
+solução 70 por região: Base Belém+Foz do Amazonas = 38, Base Natal+Fernando de Noronha = 16, Base Rio+Bacia de Campos+Bacia de Santos = 16
+B = 10  LP da folha (todas as áreas):             67.0000  OPTIMAL    16 s
+B = 10  região Base Belém+Foz do Amazonas                    3 navios  limitante  38.0000  melhor  38.0000  (70:  38)  OPTIMAL    28 s
+B = 10  região Base Natal+Fernando de Noronha                3 navios  limitante  13.0000  melhor  13.0000  (70:  16)  OPTIMAL    68 s
+B = 10  região Base Rio+Bacia de Campos+Bacia de Santos      5 navios  limitante  16.0000  melhor  16.0000  (70:  16)  OPTIMAL   303 s
+B = 10  SOMA dos limitantes inteiros por região:  67.0000   (⌈⌉ = 67; certificar a folha exige ≥ 69,01)
+B =  5  LP da folha (todas as áreas):             68.3333  OPTIMAL    17 s
+B =  5  região Base Belém+Foz do Amazonas                    3 navios  limitante  38.0000  melhor  38.0000  (70:  38)  OPTIMAL    12 s
+B =  5  região Base Natal+Fernando de Noronha                3 navios  limitante  13.0000  melhor  13.0000  (70:  16)  OPTIMAL    21 s
+B =  5  região Base Rio+Bacia de Campos+Bacia de Santos      5 navios  limitante  16.0000  melhor  16.0000  (70:  16)  OPTIMAL   294 s
+B =  5  SOMA dos limitantes inteiros por região:  67.0000   (⌈⌉ = 67; certificar a folha exige ≥ 69,01)

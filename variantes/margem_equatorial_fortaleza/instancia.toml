@@ -1,0 +1,162 @@
+# =====================================================================
+#  Instância — Matriz de Sincronização de Meios (VARIANTE: Margem Equatorial, bases do Norte + Fortaleza)
+#  Dias são contados de 1 a horizonte_dias. Coordenadas em graus decimais
+#  (Sul e Oeste negativos). SOA em nós. Autonomia em dias de mar.
+# =====================================================================
+
+[campanha]
+horizonte_dias = 180
+tempo_limite_s = 300      # tempo máximo do CPLEX (segundos)
+gap_relativo   = 0.01     # para ao atingir 1% de gap
+janela_relax_fix = 30     # heurística relax-and-fix: tamanho da janela (dias); 0 desliga
+tempo_janela_s   = 30     # tempo máximo do CPLEX por janela da heurística
+lns_tempo_s      = 60     # LNS (--lns): tempo do CPLEX por subproblema (k meios livres, demais fixos)
+lns_total_s      = 1800   # LNS: tempo total
+lns_janela_dias  = 30     # LNS: janela (dias) em que todos os meios ficam livres; também usa o dobro
+                          #   (30 dias: < 8 s por janela; 60 dias já estoura 60 s sem melhorar)
+# limite_superior = 93.07 # (opcional, VRPSolver) cutoff na unidade do objetivo; sem ele, usa um trivial.
+#   Cuidado: o VRPSolver usa o cutoff como custo dos artificiais; com 86.077 a raiz levou ~1650 s (contra ~290 s).
+
+# Parâmetros extras do CPLEX (opcional, modelo compacto), ex.: CPX_PARAM_MIPEMPHASIS = 1
+[cplex]
+
+# Parâmetros do VRPSolver/BaPCod (opção --vrpsolver). Viram resultados/vrpsolver/vrpsolver.cfg.
+# Lista completa: docs/src/parameters.md do pacote VrpSolver.
+[vrpsolver]
+GlobalTimeLimit = 1200                      # segundos (toy: raiz ~300 s; 1º mergulho completo em ~900 s)
+RCSPinitNGneighbourhoodSize = 0             # sem ng-sets: a rede é acíclica, caminhos já são elementares
+RCSPmaxNGneighbourhoodSize = 0
+RCSPmaxNumOfLabelsInEnumeration = 0         # enumeração exige packing sets (não há): desligada
+DivingHeurUseDepthLimit = 0                 # mergulho (diving) com discrepância limitada: fixa uma agenda
+MaxLDSbreadth = 1                           #   por vez e refaz a geração de colunas; sem ele o B&P
+MaxLDSdepth = 10000                         #   não passa da solução 152.07 da heurística da raiz
+StrongBranchingPhaseOneCandidatesNumber = 10
+StrongBranchingPhaseTwoCandidatesNumber = 2
+
+# Duração (dias) de cada tipo de reparo
+[duracao_reparo]
+PMA = 14   # Período de Manutenção Atracado
+PDR = 21   # Período de Docagem Rápido
+PMG = 60   # Período de Manutenção Geral
+
+# ---------------------------------------------------------------------
+#  BASES — um dia atracado em base reabastece o meio (autonomia cheia).
+#  Reparos só ocorrem em bases.
+#  Variante "Margem Equatorial" (2026-12-16): só bases do Norte (sem o Rio).
+# ---------------------------------------------------------------------
+[[base]]
+nome = "Base Natal"
+lat  = -5.78
+lon  = -35.20
+
+[[base]]
+nome = "Base Belém"
+lat  = -1.43
+lon  = -48.49
+
+[[base]]
+nome = "Base Fortaleza"   # porto do Mucuripe (aprox.), mesmo ponto da variante Fortaleza + Aratu
+lat  = -3.72
+lon  = -38.48
+
+# ---------------------------------------------------------------------
+#  ÁREAS DE PATRULHA — bacias da Margem Equatorial brasileira.
+#  Coordenadas APROXIMADAS (águas profundas de cada bacia), a conferir.
+#  cobertura  = nº de meios exigidos simultaneamente na área
+#  prioridade = peso da falta de cobertura (maior = mais importante)
+# ---------------------------------------------------------------------
+[[area]]
+nome       = "Foz do Amazonas"   # mesmo ponto da instância de referência
+lat        = 2.50
+lon        = -48.00
+cobertura  = 1
+prioridade = 2
+
+[[area]]
+nome       = "Pará-Maranhão"
+lat        = 0.00
+lon        = -45.50
+cobertura  = 1
+prioridade = 1
+
+[[area]]
+nome       = "Barreirinhas"
+lat        = -1.50
+lon        = -42.50
+cobertura  = 1
+prioridade = 1
+
+[[area]]
+nome       = "Ceará"
+lat        = -2.50
+lon        = -39.00
+cobertura  = 1
+prioridade = 1
+
+[[area]]
+nome       = "Potiguar"
+lat        = -4.30
+lon        = -36.50
+cobertura  = 1
+prioridade = 1
+
+# ---------------------------------------------------------------------
+#  MEIOS — os seis da referência. Fragatas e NaPaOc partiam do Rio e faziam
+#  reparo no Rio: aqui partem de Natal e reparam em Natal (mesmas janelas).
+#  Dados IGUAIS nas três variantes (só Norte, + Ilha do Medo, + Fortaleza).
+# ---------------------------------------------------------------------
+[[meio]]
+nome      = "Fragata A"
+origem    = "Base Natal"
+soa       = 14
+autonomia = 40
+
+[[meio]]
+nome      = "Fragata B"
+origem    = "Base Natal"
+soa       = 14
+autonomia = 40
+
+  [[meio.reparo]]
+  tipo       = "PMA"
+  base       = "Base Natal"
+  inicio_min = 60
+  inicio_max = 90
+
+[[meio]]
+nome              = "Corveta A"
+lat               = -12.00     # no mar, ao largo da Bahia
+lon               = -36.00
+soa               = 12
+autonomia         = 30
+autonomia_inicial = 20
+
+  [[meio.reparo]]
+  tipo       = "PDR"
+  base       = "Base Natal"
+  inicio_min = 100
+  inicio_max = 130
+
+[[meio]]
+nome      = "NPa A"
+origem    = "Base Natal"
+soa       = 10
+autonomia = 20
+
+[[meio]]
+nome      = "NPa B"
+origem    = "Base Belém"
+soa       = 10
+autonomia = 20
+
+[[meio]]
+nome      = "NaPaOc A"
+origem    = "Base Natal"
+soa       = 7
+autonomia = 70
+
+  [[meio.reparo]]
+  tipo       = "PMG"
+  base       = "Base Natal"
+  inicio_min = 120
+  inicio_max = 150

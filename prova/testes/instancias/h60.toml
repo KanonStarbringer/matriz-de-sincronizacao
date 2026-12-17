@@ -1,0 +1,101 @@
+[cplex]
+
+[duracao_reparo]
+PDR = 21
+PMG = 60
+PMA = 14
+
+[[base]]
+lat = -22.88
+nome = "Base Rio"
+lon = -43.13
+[[base]]
+lat = -5.78
+nome = "Base Natal"
+lon = -35.2
+[[base]]
+lat = -1.43
+nome = "Base Belém"
+lon = -48.49
+
+[campanha]
+janela_relax_fix = 30
+horizonte_dias = 60
+lns_janela_dias = 30
+tempo_limite_s = 300
+tempo_janela_s = 30
+gap_relativo = 0.01
+lns_tempo_s = 60
+lns_total_s = 1800
+
+[[area]]
+lat = 2.5
+nome = "Foz do Amazonas"
+prioridade = 2
+cobertura = 1
+lon = -48.0
+[[area]]
+lat = -3.85
+nome = "Fernando de Noronha"
+prioridade = 1
+cobertura = 1
+lon = -32.4
+[[area]]
+lat = -22.3
+nome = "Bacia de Campos"
+prioridade = 3
+cobertura = 2
+lon = -40.1
+[[area]]
+lat = -25.5
+nome = "Bacia de Santos"
+prioridade = 2
+cobertura = 1
+lon = -44.5
+
+[vrpsolver]
+MaxLDSdepth = 10000
+RCSPmaxNumOfLabelsInEnumeration = 0
+StrongBranchingPhaseOneCandidatesNumber = 10
+StrongBranchingPhaseTwoCandidatesNumber = 2
+GlobalTimeLimit = 1200
+MaxLDSbreadth = 1
+DivingHeurUseDepthLimit = 0
+RCSPmaxNGneighbourhoodSize = 0
+RCSPinitNGneighbourhoodSize = 0
+
+[[meio]]
+autonomia = 40
+soa = 14
+nome = "Fragata A"
+origem = "Base Rio"
+[[meio]]
+autonomia = 40
+soa = 14
+nome = "Fragata B"
+origem = "Base Rio"
+reparo = []
+[[meio]]
+lat = -12.0
+autonomia = 30
+autonomia_inicial = 20
+soa = 12
+nome = "Corveta A"
+lon = -36.0
+reparo = []
+[[meio]]
+autonomia = 20
+soa = 10
+nome = "NPa A"
+origem = "Base Natal"
+[[meio]]
+autonomia = 20
+soa = 10
+nome = "NPa B"
+origem = "Base Belém"
+[[meio]]
+autonomia = 70
+soa = 7
+nome = "NaPaOc A"
+origem = "Base Rio"
+reparo = []

@@ -1,0 +1,115 @@
+
+Welcome to IBM(R) ILOG(R) CPLEX(R) Interactive Optimizer 22.1.1.0
+  with Simplex, Mixed Integer & Barrier Optimizers
+5725-A06 5725-A29 5724-Y48 5724-Y49 5724-Y54 5724-Y55 5655-Y21
+Copyright IBM Corp. 1988, 2022.  All Rights Reserved.
+
+Type 'help' for a list of available commands.
+Type 'help' followed by a command name for more
+information on commands.
+
+CPLEX> Selected objective sense:  MINIMIZE
+Selected objective  name:  OBJ
+Selected RHS        name:  rhs
+Selected bound      name:  bounds
+Problem 'C:/Users/porin/AppData/Local/Temp/claude/s/439191884791/scratchpad/mip_norte/mip_norte.mps' read.
+Read time = 1.75 sec. (343.26 ticks)
+CPLEX> Logfile 'cplex.log' closed.
+Logfile 'C:/Users/porin/AppData/Local/Temp/claude/s/439191884791/scratchpad/mip_norte/cplex3.log' open.
+CPLEX> New value for directory for CPLEX working files: C:/Users/porin/AppData/Local/Temp/claude/s/439191884791/scratchpad/mip_norte
+CPLEX> New value for time limit in seconds: 9600
+CPLEX> New value for default parallel thread count: 8
+CPLEX> New value for memory available for working storage (in megabytes): 4096
+CPLEX> New value for upper limit on size of tree in megabytes: 8000
+CPLEX> New value for file for node storage when tree memory limit is reached: 3
+CPLEX> New value for upper objective cutoff: 69.001
+CPLEX> New value for emphasis for MIP optimization: 3
+CPLEX> New value for frequency to apply periodic heuristic algorithm: -1
+CPLEX> New value for frequency to apply RINS heuristic: -1
+CPLEX> New value for feasibility pump heuristic: -1
+CPLEX> New value for BQP cut generation (only applies to non-convex models solved to global optimality): -1
+New value for clique cut generation: -1
+New value for cover cut generation: -1
+New value for disjunctive cut generation: -1
+New value for flow cover cut generation: -1
+New value for Gomory fractional cut generation: -1
+New value for GUB cover cut generation: -1
+New value for implied bound cut generation: -1
+New value for Lift and Project cut generation: -1
+New value for local implied bound cut generation: -1
+New value for MCF cut generation: -1
+New value for mixed integer rounding cut generation: -1
+New value for flow path cut generation: -1
+New value for RLT cut generation (only applies to non-convex models solved to global optimality): -1
+New value for zero-half cut generation: -1
+CPLEX> New value for algorithm to solve subproblems: 4
+CPLEX> New value for interval for printing mixed integer node display: 1
+CPLEX> Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_Threads                                 8
+CPXPARAM_MIP_Cuts_Cliques                        -1
+CPXPARAM_MIP_Cuts_Covers                         -1
+CPXPARAM_MIP_Strategy_File                       3
+CPXPARAM_MIP_Strategy_SubAlgorithm               4
+CPXPARAM_MIP_Cuts_FlowCovers                     -1
+CPXPARAM_MIP_Cuts_Implied                        -1
+CPXPARAM_MIP_Cuts_GUBCovers                      -1
+CPXPARAM_MIP_Cuts_Gomory                         -1
+CPXPARAM_MIP_Cuts_PathCut                        -1
+CPXPARAM_MIP_Cuts_MIRCut                         -1
+CPXPARAM_MIP_Cuts_Disjunctive                    -1
+CPXPARAM_Emphasis_MIP                            3
+CPXPARAM_MIP_Strategy_FPHeur                     -1
+CPXPARAM_MIP_Cuts_ZeroHalfCut                    -1
+CPXPARAM_MIP_Cuts_MCFCut                         -1
+CPXPARAM_MIP_Cuts_LiftProj                       -1
+CPXPARAM_MIP_Cuts_LocalImplied                   -1
+CPXPARAM_MIP_Cuts_BQP                            -1
+CPXPARAM_MIP_Cuts_RLT                            -1
+CPXPARAM_MIP_Interval                            1
+CPXPARAM_MIP_Strategy_HeuristicFreq              -1
+CPXPARAM_MIP_Strategy_RINSHeur                   -1
+CPXPARAM_TimeLimit                               9600
+CPXPARAM_WorkMem                                 4096
+CPXPARAM_MIP_Tolerances_UpperCutoff              69.001000000000005
+CPXPARAM_MIP_Limits_TreeMemory                   8000
+CPXPARAM_WorkDir                                 "C:/Users/porin/AppData/Local/Temp/claude/s/439191884791/scratchpad/mip_norte"
+Tried aggregator 5 times.
+MIP Presolve eliminated 148 rows and 20187 columns.
+Aggregator did 9181 substitutions.
+Reduced MIP has 208615 rows, 1310184 columns, and 3049242 nonzeros.
+Reduced MIP has 2038 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 2.45 sec. (2715.55 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 208615 rows, 1310184 columns, and 3049242 nonzeros.
+Reduced MIP has 2038 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 1.50 sec. (1495.62 ticks)
+Probing time = 0.22 sec. (52.54 ticks)
+Clique table members: 269.
+MIP emphasis: best bound.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 8 threads.
+Root relaxation solution time = 140.38 sec. (108445.82 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+      0     0       28.4436  1211                     28.4436       66         
+Detecting symmetries...
+      0     2       28.4436  1211                     28.4436       66         
+Elapsed time = 147.24 sec. (114616.14 ticks, tree = 0.69 MB, solutions = 0)
+      1     3       28.4436  1166                     28.4436      137         
+      2     3       28.4436  1206                     28.4436      137         
+      3     4       28.4436  1160                     28.4436      205         
+      4     4       28.4436  1139                     28.4436      207         
+      5     5       28.4436  1208                     28.4436      282         
+      6     5       28.4436  1131                     28.4436      286         
+      7     6       28.4436  1189                     28.4436      339         
+      8     7       28.4436  1092                     28.4436      418         
+      9     7       28.4436  1124                     28.4436      416         
+     10     6       28.4436  1173                     28.4436      349         
+Elapsed time = 789.42 sec. (1353516.62 ticks, tree = 0.69 MB, solutions = 0)
+     11     9       28.4436  1138                     28.4436      569         
+     12     9       28.4436  1150                     28.4436      569         
+     13     8       28.4436  1150                     28.4436      495         
+     14     8       28.4436  1212                     28.4436      495         

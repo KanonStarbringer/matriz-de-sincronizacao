@@ -1,0 +1,71 @@
+Partida: C:\Users\porin\OneDrive\Documentos\Obsidian Vault\Zettelkasten\Pesquisa Operacional\Modelagem\Modelagem - matriz de sincronização de meios\variantes\fortaleza_aratu\resultados\lns\solucao_lns.txt
+Arcos: 89373 | Variáveis: 90093 | Restrições: 11489
+LNS: partida 70.074
+  [1] Fragata A + Fragata B: 69.074 * (3.7 s)
+  [1] Fragata A + Corveta A: 69.074 (10.9 s)
+  [1] Fragata B + Corveta A: 69.074 (1.7 s)
+  [1] Fragata A + NPa A: 69.074 (60.4 s)
+  [1] Fragata B + NPa A: 69.074 (20.6 s)
+  [1] Corveta A + NPa A: 69.074 (60.4 s)
+  [1] Fragata A + NPa B: 69.074 (60.5 s)
+  [1] Fragata B + NPa B: 69.074 (60.2 s)
+  [1] Corveta A + NPa B: 69.074 (60.2 s)
+  [1] NPa A + NPa B: 69.074 (60.1 s)
+  [1] Fragata A + NaPaOc A: 69.074 (2.0 s)
+  [1] Fragata B + NaPaOc A: 69.074 (1.0 s)
+  [1] Corveta A + NaPaOc A: 69.074 (2.1 s)
+  [1] NPa A + NaPaOc A: 69.074 (6.1 s)
+  [1] NPa B + NaPaOc A: 69.074 (60.4 s)
+  [1] Fragata A + Fragata B: 69.074 (4.8 s)
+  [1] Fragata A + Corveta A: 69.074 (12.0 s)
+  [1] Fragata B + Corveta A: 69.074 (2.0 s)
+  [1] Fragata A + NPa A: 69.074 (60.4 s)
+  [1] Fragata B + NPa A: 69.074 (22.6 s)
+  [1] Corveta A + NPa A: 69.074 (60.4 s)
+  [1] Fragata A + NPa B: 69.074 (60.5 s)
+  [1] Fragata B + NPa B: 69.074 (60.2 s)
+  [1] Corveta A + NPa B: 69.074 (60.2 s)
+  [1] NPa A + NPa B: 69.074 (60.1 s)
+  [1] Fragata A + NaPaOc A: 69.074 (2.3 s)
+  [1] Fragata B + NaPaOc A: 69.074 (1.1 s)
+  [1] Corveta A + NaPaOc A: 69.074 (2.2 s)
+  [1] NPa A + NaPaOc A: 69.074 (6.2 s)
+  [1] NPa B + NaPaOc A: 69.074 (60.4 s)
+  [2] todos, dias 1–30: 69.074 (2.0 s)
+  [2] todos, dias 16–45: 69.074 (1.5 s)
+  [2] todos, dias 31–60: 69.074 (1.0 s)
+  [2] todos, dias 46–75: 69.074 (0.7 s)
+  [2] todos, dias 61–90: 69.074 (1.6 s)
+  [2] todos, dias 76–105: 69.074 (0.7 s)
+  [2] todos, dias 91–120: 69.074 (1.0 s)
+  [2] todos, dias 106–135: 69.074 (0.7 s)
+  [2] todos, dias 121–150: 69.074 (0.7 s)
+  [2] todos, dias 136–165: 69.074 (1.0 s)
+  [2] todos, dias 151–180: 69.074 (1.9 s)
+  [3] todos, dias 1–60: 69.074 (60.4 s)
+  [3] todos, dias 31–90: 69.074 (60.4 s)
+  [3] todos, dias 61–120: 69.074 (60.5 s)
+  [3] todos, dias 91–150: 69.074 (60.5 s)
+  [3] todos, dias 121–180: 69.074 (60.2 s)
+  [4] Fragata A + Fragata B + Corveta A: 69.074 (60.5 s)
+  [4] Fragata A + Fragata B + NPa A: 69.074 (60.5 s)
+  [4] Fragata A + Corveta A + NPa A: 69.074 (60.5 s)
+  [4] Fragata B + Corveta A + NPa A: 69.074 (60.6 s)
+  [4] Fragata A + Fragata B + NPa B: 69.074 (60.6 s)
+  [4] Fragata A + Corveta A + NPa B: 69.074 (60.5 s)
+  [4] Fragata B + Corveta A + NPa B: 69.074 (60.5 s)
+  [4] Fragata A + NPa A + NPa B: 69.074 (60.7 s)
+  [4] Fragata B + NPa A + NPa B: 69.074 (55.8 s)
+LNS: final 69.074 em 1800.0 s
+
+Cobertura por área:
+4×7 DataFrame
+ Row │ Area                 Cobertura_exigida  Prioridade  Dias_meio_exigidos  Dias_meio_cumpridos  Percentual  Dias_sem_cobertura_total
+     │ String               Int64              Int64       Int64               Int64                Float64     Int64
+─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Foz do Amazonas                      1           2                 180                  161        89.4                        19
+   2 │ Fernando de Noronha                  1           1                 180                  165        91.7                        15
+   3 │ Bacia de Campos                      2           3                 360                  358        99.4                         1
+   4 │ Bacia de Santos                      1           2                 180                  175        97.2                         5
+
+Saídas em: C:\Users\porin\OneDrive\Documentos\Obsidian Vault\Zettelkasten\Pesquisa Operacional\Modelagem\Modelagem - matriz de sincronização de meios\variantes\fortaleza_aratu\resultados\lns

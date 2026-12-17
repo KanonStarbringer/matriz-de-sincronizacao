@@ -1,0 +1,67 @@
+Partida: C:\Users\porin\OneDrive\Documentos\Obsidian Vault\Zettelkasten\Pesquisa Operacional\Modelagem\Modelagem - matriz de sincronização de meios\variantes\ilha_do_medo\resultados\lns\solucao_lns.txt
+Arcos: 70833 | Variáveis: 71553 | Restrições: 10409
+LNS: partida 70.074
+  [1] Fragata A + Fragata B: 70.074 (6.0 s)
+  [1] Fragata A + Corveta A: 70.074 (8.8 s)
+  [1] Fragata B + Corveta A: 70.074 (1.1 s)
+  [1] Fragata A + NPa A: 70.074 (53.9 s)
+  [1] Fragata B + NPa A: 70.074 (6.0 s)
+  [1] Corveta A + NPa A: 70.074 (43.0 s)
+  [1] Fragata A + NPa B: 70.074 (60.4 s)
+  [1] Fragata B + NPa B: 70.074 (60.3 s)
+  [1] Corveta A + NPa B: 70.074 (60.4 s)
+  [1] NPa A + NPa B: 70.074 (60.2 s)
+  [1] Fragata A + NaPaOc A: 70.074 (2.9 s)
+  [1] Fragata B + NaPaOc A: 70.074 (0.6 s)
+  [1] Corveta A + NaPaOc A: 70.074 (1.1 s)
+  [1] NPa A + NaPaOc A: 70.074 (4.6 s)
+  [1] NPa B + NaPaOc A: 70.074 (60.2 s)
+  [2] todos, dias 1–30: 70.074 (1.2 s)
+  [2] todos, dias 16–45: 70.074 (1.4 s)
+  [2] todos, dias 31–60: 70.074 (1.5 s)
+  [2] todos, dias 46–75: 70.074 (0.6 s)
+  [2] todos, dias 61–90: 70.074 (1.2 s)
+  [2] todos, dias 76–105: 70.074 (0.5 s)
+  [2] todos, dias 91–120: 70.074 (0.9 s)
+  [2] todos, dias 106–135: 70.074 (0.6 s)
+  [2] todos, dias 121–150: 70.074 (0.5 s)
+  [2] todos, dias 136–165: 70.074 (0.6 s)
+  [2] todos, dias 151–180: 70.074 (1.1 s)
+  [3] todos, dias 1–60: 70.074 (60.4 s)
+  [3] todos, dias 31–90: 70.074 (60.4 s)
+  [3] todos, dias 61–120: 70.074 (60.4 s)
+  [3] todos, dias 91–150: 70.074 (60.4 s)
+  [3] todos, dias 121–180: 70.074 (60.2 s)
+  [4] Fragata A + Fragata B + Corveta A: 70.074 (60.4 s)
+  [4] Fragata A + Fragata B + NPa A: 70.074 (60.5 s)
+  [4] Fragata A + Corveta A + NPa A: 70.074 (60.6 s)
+  [4] Fragata B + Corveta A + NPa A: 70.074 (60.7 s)
+  [4] Fragata A + Fragata B + NPa B: 70.074 (60.5 s)
+  [4] Fragata A + Corveta A + NPa B: 70.074 (60.5 s)
+  [4] Fragata B + Corveta A + NPa B: 70.074 (60.5 s)
+  [4] Fragata A + NPa A + NPa B: 70.074 (60.6 s)
+  [4] Fragata B + NPa A + NPa B: 70.074 (60.5 s)
+  [4] Corveta A + NPa A + NPa B: 70.074 (60.6 s)
+  [4] Fragata A + Fragata B + NaPaOc A: 70.074 (13.6 s)
+  [4] Fragata A + Corveta A + NaPaOc A: 70.074 (23.0 s)
+  [4] Fragata B + Corveta A + NaPaOc A: 70.074 (3.3 s)
+  [4] Fragata A + NPa A + NaPaOc A: 70.074 (60.5 s)
+  [4] Fragata B + NPa A + NaPaOc A: 70.074 (60.6 s)
+  [4] Corveta A + NPa A + NaPaOc A: 70.074 (60.2 s)
+  [4] Fragata A + NPa B + NaPaOc A: 70.074 (60.4 s)
+  [4] Fragata B + NPa B + NaPaOc A: 70.074 (60.6 s)
+  [4] Corveta A + NPa B + NaPaOc A: 70.074 (60.6 s)
+  [4] NPa A + NPa B + NaPaOc A: 70.074 (51.0 s)
+LNS: final 70.074 em 1801.0 s
+
+Cobertura por área:
+4×7 DataFrame
+ Row │ Area                 Cobertura_exigida  Prioridade  Dias_meio_exigidos  Dias_meio_cumpridos  Percentual  Dias_sem_cobertura_total
+     │ String               Int64              Int64       Int64               Int64                Float64     Int64
+─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Foz do Amazonas                      1           2                 180                  161        89.4                        19
+   2 │ Fernando de Noronha                  1           1                 180                  164        91.1                        16
+   3 │ Bacia de Campos                      2           3                 360                  358        99.4                         1
+   4 │ Bacia de Santos                      1           2                 180                  175        97.2                         5
+
+Saídas em: C:\Users\porin\OneDrive\Documentos\Obsidian Vault\Zettelkasten\Pesquisa Operacional\Modelagem\Modelagem - matriz de sincronização de meios\variantes\ilha_do_medo\resultados\lns

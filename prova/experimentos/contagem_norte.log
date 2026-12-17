@@ -1,0 +1,56 @@
+modelo: 1337556 variáveis, 7 s
+K da solução 70 por bloco: [3, 3, 2, 4, 3, 2]
+base (K livre)               LP =   28.4436  ⌈⌉ = 29  OPTIMAL       32 s
+K = padrão da 70 (todos)     LP =   32.1347  ⌈⌉ = 33  OPTIMAL       30 s
+bloco 1 (dias 0–29) K=0      LP =  115.4436  ⌈⌉ = 116  OPTIMAL       27 s
+bloco 1 (dias 0–29) K=1      LP =   60.4436  ⌈⌉ = 61  OPTIMAL       30 s
+bloco 1 (dias 0–29) K=2      LP =   32.5865  ⌈⌉ = 33  OPTIMAL       30 s
+bloco 1 (dias 0–29) K=3      LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 1 (dias 0–29) K=4      LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 1 (dias 0–29) K=5      LP =   28.4436  ⌈⌉ = 29  OPTIMAL       31 s
+bloco 1 (dias 0–29) K=6      LP =   28.4436  ⌈⌉ = 29  OPTIMAL       28 s
+bloco 2 (dias 30–59) K=0     LP =  118.8445  ⌈⌉ = 119  OPTIMAL       24 s
+bloco 2 (dias 30–59) K=1     LP =   59.0891  ⌈⌉ = 60  OPTIMAL       31 s
+bloco 2 (dias 30–59) K=2     LP =   30.7038  ⌈⌉ = 31  OPTIMAL       30 s
+bloco 2 (dias 30–59) K=3     LP =   28.4436  ⌈⌉ = 29  OPTIMAL       28 s
+bloco 2 (dias 30–59) K=4     LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 2 (dias 30–59) K=5     LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 2 (dias 30–59) K=6     LP =   28.4436  ⌈⌉ = 29  OPTIMAL       30 s
+bloco 3 (dias 60–89) K=0     LP =  118.3523  ⌈⌉ = 119  OPTIMAL       22 s
+bloco 3 (dias 60–89) K=1     LP =   58.4058  ⌈⌉ = 59  OPTIMAL       35 s
+bloco 3 (dias 60–89) K=2     LP =   32.1347  ⌈⌉ = 33  OPTIMAL       31 s
+bloco 3 (dias 60–89) K=3     LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 3 (dias 60–89) K=4     LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 3 (dias 60–89) K=5     LP =   28.4800  ⌈⌉ = 29  OPTIMAL       31 s
+bloco 3 (dias 60–89) K=6     LP =   28.5407  ⌈⌉ = 29  OPTIMAL       30 s
+bloco 4 (dias 90–119) K=0    LP =  127.8777  ⌈⌉ = 128  OPTIMAL       18 s
+bloco 4 (dias 90–119) K=1    LP =   68.3304  ⌈⌉ = 69  OPTIMAL       26 s
+bloco 4 (dias 90–119) K=2    LP =   39.2742  ⌈⌉ = 40  OPTIMAL       31 s
+bloco 4 (dias 90–119) K=3    LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 4 (dias 90–119) K=4    LP =   28.4436  ⌈⌉ = 29  OPTIMAL       32 s
+bloco 4 (dias 90–119) K=5    LP =   28.4462  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 4 (dias 90–119) K=6    LP =   28.5231  ⌈⌉ = 29  OPTIMAL       31 s
+bloco 5 (dias 120–149) K=0   LP =  119.1076  ⌈⌉ = 120  OPTIMAL       23 s
+bloco 5 (dias 120–149) K=1   LP =   62.8211  ⌈⌉ = 63  OPTIMAL       31 s
+bloco 5 (dias 120–149) K=2   LP =   36.6883  ⌈⌉ = 37  OPTIMAL       31 s
+bloco 5 (dias 120–149) K=3   LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 5 (dias 120–149) K=4   LP =   28.4436  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 5 (dias 120–149) K=5   LP =   28.4462  ⌈⌉ = 29  OPTIMAL       29 s
+bloco 5 (dias 120–149) K=6   LP =   28.5856  ⌈⌉ = 29  OPTIMAL       28 s
+bloco 6 (dias 150–179) K=0   LP =  104.9050  ⌈⌉ = 105  OPTIMAL       29 s
+bloco 6 (dias 150–179) K=1   LP =   45.2227  ⌈⌉ = 46  OPTIMAL       30 s
+bloco 6 (dias 150–179) K=2   LP =   28.4436  ⌈⌉ = 29  OPTIMAL       30 s
+bloco 6 (dias 150–179) K=3   LP =   28.4436  ⌈⌉ = 29  OPTIMAL       30 s
+bloco 6 (dias 150–179) K=4   LP =   28.4581  ⌈⌉ = 29  OPTIMAL       31 s
+bloco 6 (dias 150–179) K=5   LP =   28.4848  ⌈⌉ = 29  OPTIMAL       30 s
+bloco 6 (dias 150–179) K=6   LP =       Inf  ⌈⌉ = inviável/falha  INFEASIBLE     0 s
+
+Resumo (⌈LP⌉; * = sobrevive, ⌈LP⌉ ≤ 69; 70 = valor da solução 70):
+bloco  K=0    K=1    K=2    K=3    K=4    K=5    K=6     sobreviventes
+1      116    61  *  33  *  29  *  29  *  29  *  29  *   6
+2      119    60  *  31  *  29  *  29  *  29  *  29  *   6
+3      119    59  *  33  *  29  *  29  *  29  *  29  *   6
+4      128    69  *  40  *  29  *  29  *  29  *  29  *   6
+5      120    63  *  37  *  29  *  29  *  29  *  29  *   6
+6      105    46  *  29  *  29  *  29  *  29  *  inv     5
+combinações sobreviventes (produto): 38880

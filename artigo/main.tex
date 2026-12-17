@@ -1,0 +1,341 @@
+% Artigo para o Prêmio Soberania pela Ciência (DGDNTM / Revista Pesquisa Naval).
+% Edital de referência: Edital nº 1/2026 — A4, Times 12, entrelinha 1,5, 7 a 15 páginas, ABNT.
+% Compilar com pdflatex + bibtex (Overleaf: compilador pdfLaTeX).
+\documentclass[article,12pt,oneside,a4paper,english,brazil,sumario=tradicional,section=TITLE]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}   % Times (exigência do edital)
+\usepackage{icomma}                % vírgula decimal em modo matemático
+\usepackage{graphicx,booktabs,multirow,rotating,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[alf,abnt-emphasize=bf]{abntex2cite}  % citação autor-data (NBR 10520)
+
+% ---------------------------------------------------------------- dados do artigo
+\titulo{Otimização da presença de meios navais em áreas de patrulha: matriz de sincronização aplicada à Margem Equatorial}
+\tituloestrangeiro{Optimizing naval presence in patrol areas: a synchronization matrix applied to Brazil's Equatorial Margin}
+% TODO(autor): nomes completos, posto/cargo, OM e e-mail; o edital pede todos os autores logo abaixo do título.
+\autor{Nome Completo do Autor\thanks{Posto/cargo, Organização Militar, Marinha do Brasil. Titulação. E-mail: autor@marinha.mil.br}}
+\local{Brasil}
+\data{2027}
+
+\makeatletter
+\hypersetup{pdftitle={\@title}, pdfauthor={\@author}, colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+\makeatother
+
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}  % títulos em Times, negrito
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2cm}
+\OnehalfSpacing
+
+\newcommand{\W}{W}
+
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+\maketitle
+
+% ---------------------------------------------------------------- resumos (NBR 6028: 100 a 250 palavras)
+\begin{resumoumacoluna}
+O planejamento da presença de navios em áreas de patrulha, registrado na matriz de sincronização de meios, precisa conciliar trânsitos, reabastecimentos em base e períodos de manutenção de uma frota heterogênea ao longo de meses. Este trabalho formula esse planejamento como um problema de programação inteira sobre uma rede espaço-tempo por navio, com o objetivo de minimizar os dias sem cobertura ponderados pela prioridade de cada área. As soluções vêm de uma matheurística de busca em vizinhança grande e são avaliadas por limitantes inferiores de uma relaxação linear estendida, equivalente à de Dantzig-Wolfe, cuja validade foi conferida por um verificador independente. Numa instância ilustrativa com seis navios, quatro áreas e 180 dias, a melhor solução deixa 70 dias-área ponderados sem cobertura, contra 93 do resolvedor comercial aplicado ao modelo completo, e o limitante provado é 29. Na Margem Equatorial, com as cinco bacias da região, o modelo compara configurações de bases de apoio: acrescentar Fortaleza ou a Ilha do Medo (São Luís) às bases de Belém e Natal reduz a falta de cobertura de 42 para 35 ou 36 dias, sobretudo na Bacia do Ceará. O método produz cronogramas e cartas de itinerário para o planejador e mede o efeito de decisões de infraestrutura sobre a presença naval. A distância entre solução e limitante mostra onde a relaxação perde precisão: na atribuição diária de navios a regiões.
+
+\vspace{\onelineskip}
+\noindent\textbf{Palavras-chave}: Pesquisa operacional. Programação inteira. Patrulha naval. Margem Equatorial. Amazônia Azul.
+\end{resumoumacoluna}
+
+\renewcommand{\resumoname}{Abstract}
+\begin{resumoumacoluna}
+\begin{otherlanguage*}{english}
+Naval planners record where each ship will be on each day in a synchronization matrix, which must fit transits, refuelling stops and scheduled maintenance of a mixed fleet over several months. We model this task as an integer program on a time-space network per ship that minimises patrol-area days without coverage, weighted by area priority. A large neighbourhood search matheuristic builds the schedules, and lower bounds from an extended linear relaxation, equal in strength to the Dantzig-Wolfe master, measure their quality; an independent verifier checked the bound before it was accepted. On an illustrative instance with six ships, four areas and 180 days, the best schedule leaves 70 weighted area-days uncovered, against 93 from a commercial solver on the full model, and the proven lower bound is 29. For Brazil's Equatorial Margin, covering its five offshore basins, the model compares support-base layouts: adding Fortaleza or Ilha do Medo (São Luís) to the bases at Belém and Natal cuts uncovered days from 42 to 35 or 36, mostly in the Ceará basin. The method delivers Gantt schedules and itinerary charts and puts a number on how infrastructure decisions change naval presence. The remaining gap points to the weak part of the relaxation: the day-by-day assignment of ships to regions.
+
+\vspace{\onelineskip}
+\noindent\textbf{Keywords}: Operations research. Integer programming. Naval patrol. Equatorial Margin. Blue Amazon.
+\end{otherlanguage*}
+\end{resumoumacoluna}
+
+\textual
+
+% ================================================================ 1
+\section{Introdução}
+
+O Plano Estratégico da Marinha \cite{pem2040} trata a Amazônia Azul como área de soberania, riqueza econômica e pesquisa científica, e a presença naval como meio de proteger esses interesses. Parte dessa área ganha peso econômico rápido. A Margem Equatorial, porção marítima das bacias da Foz do Amazonas, Pará-Maranhão, Barreirinhas, Ceará e Potiguar, é tratada pelo governo federal como nova fronteira exploratória de petróleo e gás \cite{mme2025}. Em outubro de 2026, a Agência Nacional do Petróleo delimitou onze novos setores exploratórios na região, cerca de 380 mil km² incorporados à plataforma continental após a decisão das Nações Unidas de março de 2025 \cite{anp2026}. Mais atividade econômica longe das principais bases navais aumenta a demanda por presença, e os navios disponíveis continuam os mesmos.
+
+A ferramenta de planejamento dessa presença é a matriz de sincronização de meios: uma tabela que diz, para cada navio e cada dia do período, se ele está em patrulha, em trânsito, atracado para reabastecer ou em manutenção. Montar essa matriz exige respeitar a velocidade de avanço de cada classe de navio, a autonomia entre reabastecimentos e as janelas dos períodos de manutenção, e tudo isso interage: antecipar a docagem de um navio abre um buraco numa área e obriga outro navio a cobri-lo. Quando montada à mão, a matriz não informa quão longe o plano está do melhor possível, nem quanto uma nova base ou um navio a mais mudaria a cobertura.
+
+A pesquisa operacional tem uma linha de trabalhos sobre escala de navios-patrulha. \citeonline{horn2007} desenvolveram para a Marinha australiana um sistema heurístico que escala navios-patrulha e tripulações ao longo de um ano. \citeonline{chircop2019} e \citeonline{chircop2022} estudaram o problema de manter ao menos um navio em cada área o tempo todo, com retorno obrigatório ao porto, e o resolveram por \textit{branch-and-price} sobre uma rede recurso-espaço-tempo; \citeonline{surendonk2020} mostraram que o problema é NP-difícil. Esses trabalhos buscam a menor frota que dá cobertura completa. Quando a frota é dada e não basta, a pergunta muda para onde e quando aceitar a falta, como no problema de cobertura máxima de \citeonline{chircop2021}, aplicado a viaturas policiais. No Brasil, \citeonline{costa2023} usaram o método multicritério ELECTRE-MOr para ordenar cidades candidatas a novas bases navais; Belém, São Luís, Fortaleza, Recife e Aratu ficaram na classe mais favorável. O estudo pesa critérios estratégicos e de custo, mas não mede o efeito de cada base sobre a cobertura das áreas de patrulha.
+
+Há ainda o problema de avaliar a qualidade do plano. Os resolvedores de programação inteira informam um limitante inferior, mas em modelos grandes esse limitante para longe da solução e o resolvedor não avança. Agentes de inteligência artificial que escrevem código passaram a ser usados para construir relaxações e decomposições próprias em problemas difíceis \cite{optinagi2026,huang2026}. A validade desses limitantes, porém, nem sempre é conferida: \citeonline{bai2026} relatam um caso em que o agente tomou o limitante de um subproblema restrito como limitante global e o sistema parou com um valor falso.
+
+Este artigo trata as duas questões. Propõe um modelo de programação inteira para a matriz de sincronização com frota heterogênea, manutenções e reabastecimento; obtém soluções por uma matheurística; mede a qualidade delas por um limitante cuja validade foi conferida por um verificador independente do raciocínio que o produziu; e aplica o conjunto à escolha de bases de apoio na Margem Equatorial. Nas buscas feitas em dezembro de 2026 nas bases Consensus e Exa, não encontramos trabalho que combine cobertura de áreas de patrulha com frota dada, heterogênea e sujeita a manutenção, aplicado ao litoral brasileiro.
+
+% ================================================================ 2
+\section{Objetivos}
+
+O objetivo geral é desenvolver e avaliar um método de otimização para construir a matriz de sincronização de meios navais, com medida da qualidade da solução, e aplicá-lo à análise de bases de apoio na Margem Equatorial. Os objetivos específicos são:
+\begin{alineas}
+\item formular o problema como programação inteira sobre uma rede espaço-tempo, com trânsitos, autonomia e janelas de manutenção de cada navio;
+\item obter boas soluções em tempo compatível com o planejamento, por meio de uma matheurística de busca em vizinhança grande;
+\item calcular limitantes inferiores válidos e conferir sua validade por um procedimento independente;
+\item comparar, na Margem Equatorial, a cobertura obtida com diferentes conjuntos de bases de apoio;
+\item gerar produtos de apoio ao planejador: cronograma por navio (Gantt) e carta de itinerários.
+\end{alineas}
+
+% ================================================================ 3
+\section{Metodologia}
+
+\subsection{O problema e os dados}
+
+O horizonte de planejamento tem $T$ dias. Cada navio $s$ tem velocidade de avanço (SOA, em nós), autonomia $E_s$ (número máximo de dias de mar seguidos), posição no dia inicial e uma lista de manutenções obrigatórias: Período de Manutenção Atracado (PMA, 14 dias), Período de Docagem Rápido (PDR, 21 dias) ou Período de Manutenção Geral (PMG, 60 dias), cada uma com base e janela de início. Um dia atracado em base reabastece o navio por completo. Cada área de patrulha $a$ exige $\text{cob}_a$ navios ao mesmo tempo e tem prioridade $p_a$. O tempo de trânsito do navio $s$ entre os locais $i$ e $j$ é
+\begin{equation}
+\tau^s_{ij} = \max\left\{1,\ \left\lceil \frac{d_{ij}}{24\,\text{SOA}_s} \right\rceil\right\},
+\end{equation}
+em que $d_{ij}$ é a distância ortodrômica em milhas náuticas. O critério de avaliação é a falta de cobertura ponderada
+\begin{equation}
+\W = \sum_{a}\sum_{t} p_a\, f_{at},
+\end{equation}
+em que $f_{at}$ é o número de navios que faltam na área $a$ no dia $t$. Como prioridades e coberturas são inteiras, $\W$ também é inteiro. Um custo pequeno por trânsito desempata soluções de mesmo $\W$.
+
+\textbf{Dados.} Os navios, bases, áreas, coordenadas, velocidades, autonomias e janelas de manutenção usados neste trabalho são ilustrativos. Foram construídos a partir de informações públicas e de valores típicos das classes de navios, não correspondem ao planejamento de nenhuma organização militar e não contêm dados sigilosos. A frota tem seis navios (Tabela~\ref{tab:frota}), e o horizonte é de 180 dias.
+
+\begin{table}[htb]
+\centering
+\caption{Frota ilustrativa}\label{tab:frota}
+\small
+\begin{tabular}{lcccl}
+\toprule
+Navio & SOA (nós) & Autonomia (dias) & Origem (referência) & Manutenção (base; início) \\
+\midrule
+Fragata A & 14 & 40 & Rio & --- \\
+Fragata B & 14 & 40 & Rio & PMA (Rio; dias 60--90) \\
+Corveta A & 12 & 30 (20 no dia 1) & no mar, ao largo da Bahia & PDR (Natal; dias 100--130) \\
+NPa A & 10 & 20 & Natal & --- \\
+NPa B & 10 & 20 & Belém & --- \\
+NaPaOc A & 7 & 70 & Rio & PMG (Rio; dias 120--150) \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores. NPa: navio-patrulha; NaPaOc: navio-patrulha oceânico. Nos cenários da Margem Equatorial, as fragatas e o NaPaOc partem de Natal e fazem lá suas manutenções.}
+\end{table}
+
+Foram montados dois grupos de cenários (Tabela~\ref{tab:cenarios}). A instância de referência cobre o litoral do Norte ao Sudeste, com quatro áreas e bases no Rio de Janeiro, em Natal e em Belém. Os cenários da Margem Equatorial representam a região pelas suas cinco bacias, cada uma exigindo um navio, com prioridade dobrada na Foz do Amazonas. Partem das bases de Belém e Natal (cenário A) e acrescentam uma terceira base: a Ilha do Medo, na Baía de São Marcos (B), ou Fortaleza (C). Os pontos que representam cada área e base são aproximados.
+
+\begin{table}[htb]
+\centering
+\caption{Cenários estudados}\label{tab:cenarios}
+\small
+\begin{tabular}{p{3.3cm}p{4.3cm}p{6.9cm}}
+\toprule
+Cenário & Bases & Áreas (cobertura; prioridade) \\
+\midrule
+Referência & Rio, Natal, Belém & Foz do Amazonas (1; 2), Fernando de Noronha (1; 1), Bacia de Campos (2; 3), Bacia de Santos (1; 2) \\
+Referência + Fortaleza e Aratu & + Fortaleza, + Aratu & as mesmas \\
+Referência + Ilha do Medo & + Ilha do Medo & as mesmas \\
+\midrule
+Margem Equatorial A & Belém, Natal & Foz do Amazonas (1; 2), Pará-Maranhão, Barreirinhas, Ceará e Potiguar (1; 1 cada) \\
+Margem Equatorial B & A + Ilha do Medo & as mesmas \\
+Margem Equatorial C & A + Fortaleza & as mesmas \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores.}
+\end{table}
+
+\subsection{Modelo em rede espaço-tempo}
+
+Para cada navio $s$ constrói-se uma rede $G_s$ cujos nós são pares (local, dia), com local entre as bases, as áreas e a posição inicial do navio (Figura~\ref{fig:rede}). Há três tipos de arco: espera, de $(i,t)$ para $(i,t+1)$, que significa patrulha se $i$ é área e atracação se $i$ é base; trânsito, de $(i,t)$ para $(j,t+\tau^s_{ij})$; e manutenção $k$, de $(b_k,t)$ para $(b_k,t+\delta_k)$, criado apenas para os dias de início dentro da janela. Uma agenda do navio é um caminho nessa rede, do nó inicial até o fim do horizonte.
+
+\begin{figure}[htb]
+\centering
+\caption{Rede espaço-tempo de um navio, com uma agenda destacada}\label{fig:rede}
+\begin{tikzpicture}[x=1.15cm,y=0.95cm,
+  nd/.style={circle,fill=black!35,inner sep=1.1pt},
+  esp/.style={-{Stealth[length=1.6mm]},black!25},
+  ag/.style={-{Stealth[length=2mm]},line width=1.3pt,blue!70!black},
+  lb/.style={font=\footnotesize}]
+  \foreach \y/\n in {2/Base, 1/Área 1, 0/Área 2} \node[lb,anchor=east] at (-0.3,\y) {\n};
+  \foreach \t in {0,...,10} {
+    \node[lb] at (\t,-0.65) {\t};
+    \foreach \y in {0,1,2} \node[nd] (n\t\y) at (\t,\y) {};
+  }
+  \node[lb] at (5,-1.15) {dia};
+  \foreach \t [evaluate=\t as \u using int(\t+1)] in {0,...,9}
+    \foreach \y in {0,1,2} \draw[esp] (n\t\y) -- (n\u\y);
+  % agenda: base -> área 1 (2 dias) -> patrulha -> área 2 (1 dia) -> patrulha -> base (2 dias) -> atraca
+  \draw[ag] (n02) -- (n21);
+  \draw[ag] (n21) -- (n31); \draw[ag] (n31) -- (n41); \draw[ag] (n41) -- (n51);
+  \draw[ag] (n51) -- (n60);
+  \draw[ag] (n60) -- (n70);
+  \draw[ag] (n70) -- (n92);
+  \draw[ag] (n92) -- (n102);
+  \draw[-{Stealth[length=1.6mm]},densely dashed,red!70!black,thick] (n22) to[bend left=35] node[lb,above]{manutenção ($\delta_k$ dias)} (n62);
+  \node[lb,blue!70!black,anchor=west] at (2.1,1.35) {patrulha};
+  \node[lb,blue!70!black] at (0.55,1.28) {trânsito};
+  \node[lb,blue!70!black,anchor=west] at (9.1,2.35) {reabastece};
+\end{tikzpicture}
+\fonte{Elaborada pelos autores. Arcos horizontais: espera (patrulha ou atracação); diagonais: trânsito; tracejado: arco de manutenção na base.}
+\end{figure}
+
+Com variáveis binárias $x_e$ para cada arco $e$ e $f_{at}\ge 0$ para a falta, o modelo é
+\begin{align}
+\min\ & \sum_{a\in A}\sum_{t} p_a f_{at} \;+\; \varepsilon \sum_{s}\sum_{e\in\mathcal{A}^{\text{tr}}_s} x_e \label{eq:obj}\\
+\text{s.a.}\ & \sum_{e\in\delta^+_s(v)} x_e - \sum_{e\in\delta^-_s(v)} x_e = b_{sv} && \forall s,\ v=(i,t)\in G_s,\ t<T, \label{eq:fluxo}\\
+& \sum_{e\in\mathcal{A}^{k}_s} x_e = 1 && \forall s,\ k\in K_s, \label{eq:manut}\\
+& \sum_{d=w}^{w+E_s} \text{porto}_{s,d} \ge 1 && \forall s,\ w=0,\dots,T-1-E_s, \label{eq:autonomia}\\
+& \sum_{d=0}^{E^0_s} \text{porto}_{s,d} \ge 1 && \forall s, \label{eq:autonomia0}\\
+& f_{at} \ge \text{cob}_a - \sum_{s}\sum_{e\in\mathcal{A}^{a,t}_s} x_e && \forall a,\ t, \label{eq:cobertura}
+\end{align}
+com $x_e\in\{0,1\}$ e $f_{at}\ge0$. Em \eqref{eq:fluxo}, $\delta^+_s(v)$ e $\delta^-_s(v)$ são os arcos de $G_s$ que saem do nó $v$ e que chegam a ele, e $b_{sv}$ vale 1 no nó inicial $(o_s,0)$ e 0 nos demais. A restrição faz de cada agenda um caminho que parte da posição inicial no dia 0 e termina num nó do dia $T$; esses nós ficam fora da restrição porque neles a agenda termina. A restrição \eqref{eq:manut} obriga cada manutenção a ocorrer uma vez, dentro da janela, e \eqref{eq:cobertura} mede a falta em cada área e dia, sendo $\mathcal{A}^{a,t}_s$ o arco de patrulha do navio $s$ na área $a$ no dia $t$. A autonomia é escrita por janelas: por \eqref{eq:autonomia}, em quaisquer $E_s+1$ dias seguidos o navio passa ao menos um dia em base, sendo $\text{porto}_{s,d}$ a soma dos arcos de atracação e manutenção que cobrem o dia $d$; por \eqref{eq:autonomia0}, o primeiro dia em base vem até o dia $E^0_s$, a autonomia que resta ao navio no início do horizonte ($E^0_s \le E_s$; a Corveta A começa com 20 dos seus 30 dias). Essa forma dispensa o contador de autonomia com constante \textit{big-M}, que enfraquece a relaxação linear. O custo $\varepsilon = 10^{-3}$ por trânsito é pequeno o bastante para nunca trocar cobertura por trânsito. Na instância de referência, o modelo tem cerca de 55 mil arcos.
+
+\subsection{Construção de soluções}
+
+O modelo completo é grande para o \textit{branch-and-bound} de um resolvedor comercial: em 20 minutos o CPLEX explorou apenas 17 nós da árvore. As soluções foram obtidas em três etapas.
+\begin{alineas}
+\item \textbf{Relax-and-fix}: o horizonte é dividido em janelas de 30 dias; resolve-se a janela corrente com variáveis inteiras, as futuras relaxadas e as passadas fixadas. A solução serve de partida para o CPLEX.
+\item \textbf{Branch-and-price}: a reformulação de \citeonline{dantzig1960}, em que cada coluna é a agenda completa de um navio, foi resolvida por geração de colunas e ramificação \cite{barnhart1998} no VRPSolver \cite{pessoa2020}. O subproblema de cada navio é um caminho mínimo com restrição de recursos (autonomia) na rede espaço-tempo, e a heurística de mergulho do VRPSolver fornece soluções inteiras.
+\item \textbf{Busca em vizinhança grande (LNS)} \cite{shaw1998,pisinger2010}: a partir da melhor solução, fixam-se todos os arcos fora de uma vizinhança e o CPLEX resolve o restante em até 60 segundos. As vizinhanças são, em ordem, os arcos de um par de navios, os de todos os navios numa janela de 30 dias, numa janela de 60 dias e os de um trio de navios. Após cada melhora a busca volta à primeira vizinhança. Como a solução corrente é viável em cada subproblema, o objetivo nunca piora. É uma matheurística no sentido de \citeonline{archetti2014}.
+\end{alineas}
+
+\subsection{Limitantes inferiores}
+
+Um limitante inferior $L$ garante que nenhuma solução tem $\W < L$; o intervalo entre $L$ e a melhor solução mede quanto ainda se poderia ganhar. A relaxação linear do modelo completo é fraca: a autonomia fracionária permite deixar parte de um navio parada na base, e o valor fica em 16,6. Usou-se, por isso, uma rede estendida por navio, cujos nós guardam o conjunto de manutenções já feitas, o local, o dia e o número de dias de mar seguidos. Nessa rede, todo caminho do início ao fim é uma agenda viável, e a autonomia deixa de ser restrição. A relaxação linear do fluxo nessa rede, acoplada pelas restrições de cobertura, tem o mesmo valor que o problema mestre de Dantzig-Wolfe, porque a matriz de fluxo de cada navio é totalmente unimodular. Para a instância de referência são 1,34 milhão de variáveis, resolvidas pelo método de barreira do CPLEX em cerca de 100 segundos. Como $\W$ é inteiro, o limitante é o valor da relaxação arredondado para cima.
+
+\subsection{Verificação independente do limitante}
+
+O limitante da instância de referência foi produzido por um agente de inteligência artificial e conferido por um verificador escrito antes da sessão. O agente (Claude Code, com o modelo Claude Opus 5.5, da Anthropic) trabalhou por duas horas numa área isolada, sem acesso aos arquivos do projeto nem aos testes, e recebeu a instância, a melhor solução conhecida e um resumo do que já havia falhado. O contrato exigia que o limitante fosse entregue como programa, não como número: um gerador de modelos da relaxação a partir dos dados originais, uma função que leva qualquer solução do problema original para a relaxação e um argumento escrito de validade.
+
+O verificador:
+\begin{alineas}
+\item regenera os modelos a partir dos dados originais, sem acesso à rede, e os resolve por conta própria;
+\item leva 63 soluções viáveis, escondidas do agente, para a relaxação e exige que cada uma continue viável com custo não maior que o seu $\W$; as soluções incluem as melhores conhecidas, casos extremos perto do ótimo (navio que troca de região, manutenção no primeiro ou no último dia da janela, navio parado em base) e soluções aleatórias;
+\item exige que, nas instâncias truncadas em 60, 90 e 130 dias, o limitante fique abaixo da melhor solução conhecida de cada uma (13, 28 e 36), o que denuncia relaxações ajustadas ao horizonte completo;
+\item encaminha o argumento escrito à conferência humana, que só ocorre se os passos anteriores passarem.
+\end{alineas}
+Um limitante falso como o relatado por \citeonline{bai2026} é apanhado no segundo passo sempre que alguma solução escondida tiver valor abaixo dele.
+
+\subsection{Implementação}
+
+Os modelos foram escritos em Julia \cite{bezanson2017} com JuMP \cite{lubin2023} e resolvidos pelo CPLEX 22.1.1. O \textit{branch-and-price} usou o VRPSolver. Os experimentos rodaram numa estação de trabalho com 32 \textit{threads} e 32 GB de memória. Os cenários da Margem Equatorial receberam o mesmo esforço de busca: 60 minutos de LNS cada, partindo da melhor solução do cenário A, remapeada para os locais do cenário quando necessário.
+
+% ================================================================ 4
+\section{Resultados}
+
+\subsection{Instância de referência}
+
+A Tabela~\ref{tab:metodos} reúne os resultados. O CPLEX aplicado ao modelo completo, partindo do relax-and-fix, chegou a 93,07 em cinco minutos, com limitante em torno de 19. O \textit{branch-and-price} melhorou a solução para 86,077 e elevou o limitante a 28,51 em 20 minutos. A LNS, partindo de 86,077, chegou a 71,074 em cerca de dois minutos, com a vizinhança de pares de navios, e a 70,074 com a janela dos dias 16 a 45. A parte inteira, 70, é a falta de cobertura ponderada; a fração corresponde aos 74 trânsitos. Janelas maiores e trios de navios não melhoraram a solução. O resolvedor CP-SAT, com 32 processos em paralelo, partiu de 70 e não a melhorou em uma hora, com limitante parado em 13.
+
+\begin{table}[htb]
+\centering
+\caption{Instância de referência: solução e limitante por método}\label{tab:metodos}
+\small
+\begin{tabular}{lccl}
+\toprule
+Método & Melhor solução & Limitante inferior & Tempo \\
+\midrule
+Relax-and-fix (partida do CPLEX) & 99,07 & --- & 30 s por janela \\
+CPLEX, modelo completo & 93,07 & $\approx$ 19 & 300 s \\
+Branch-and-price (VRPSolver) & 86,077 & 28,51 & 1\,200 s \\
+LNS & \textbf{70,074} & --- & $\approx$ 30 min \\
+CP-SAT, partida em 70 & 70 & 13 & 3\,600 s \\
+Relaxação estendida (agente, verificada) & --- & 28,44 $\rightarrow$ \textbf{29} & $\approx$ 100 s \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores. O limitante 29 é o valor 28,44 arredondado para cima, pois $\W$ é inteiro.}
+\end{table}
+
+A sessão do agente durou 1 h 34 min. Ele chegou por conta própria ao mesmo diagnóstico de fraqueza da relaxação obtido antes, construiu a rede estendida e entregou o limitante 29. O verificador, rodando o CPLEX, levou cerca de 45 minutos: as 63 soluções escondidas passaram, com todas as 1,34 milhão de variáveis fixadas em cada teste, e as instâncias truncadas deram 13, abaixo dos tetos. Após a conferência humana do argumento, o limitante foi aceito. Fica provado que nenhuma agenda deixa menos de 29 dias-área ponderados sem cobertura, e a melhor conhecida deixa 70. O ganho em relação ao 28,51 do \textit{branch-and-price} é pequeno e vem do arredondamento, mas o processo mostra que um limitante produzido por um agente pode ser aceito com garantias que não dependem do raciocínio dele.
+
+A Figura~\ref{fig:gantt_ref} mostra a agenda da melhor solução. A falta concentra-se na Foz do Amazonas (19 dias, que pesam 38) e em Fernando de Noronha (16 dias); Campos e Santos ficam cobertas em 99,4\% e 97,2\% dos dias. As duas áreas do Norte dependem de navios que saem de Belém e de Natal, e cada parada para reabastecer abre um buraco que nenhum outro navio alcança a tempo.
+
+\begin{figure}[htb]
+\centering
+\caption{Cronograma da melhor solução da instância de referência ($\W = 70$)}\label{fig:gantt_ref}
+\includegraphics[width=\textwidth]{figuras/gantt_referencia.pdf}
+\fonte{Elaborada pelos autores. As cores das áreas indicam patrulha.}
+\end{figure}
+
+O intervalo entre 29 e 70 tem uma causa identificável. Na solução da relaxação de Dantzig-Wolfe, 86\% dos pares navio-dia aparecem divididos entre duas ou mais áreas: cada navio age como um fluido que cobre várias áreas ao mesmo tempo, e os buracos de reabastecimento somem. Para localizar a perda, fixou-se na relaxação estendida apenas o padrão diário de presença de cada navio nas duas regiões do Norte (\{Belém, Foz\} e \{Natal, Noronha\}) igual ao da melhor solução, deixando livres o Sul e os momentos de reabastecimento. O valor subiu de 28,44 para exatamente 70. Toda a diferença está, portanto, na atribuição diária de navios às regiões do Norte. Agregar essa decisão não basta: fixando o mesmo padrão em blocos de cinco dias, em vez de dia a dia, o valor fica em 66,49, e fixar apenas quantos navios estão no Norte em cada mês quase não move o limitante.
+
+Acrescentar bases à instância de referência teve efeito pequeno. Com Fortaleza e Aratu, a LNS chegou a $\W = 69$: a Fragata A passou a reabastecer em Aratu na passagem do Sul para Fernando de Noronha, e Fortaleza não foi usada; o limitante caiu para 28. Com a Ilha do Medo, nem a solução nem o limitante mudaram, porque Belém fica a um dia da Foz e a ilha, a dois.
+
+\subsection{Margem Equatorial}
+
+Os cenários da Margem Equatorial exigem um navio em cada uma das cinco bacias, ou 900 navio-dias em 180 dias. A frota oferece 1\,080 navio-dias, dos quais saem as manutenções, os trânsitos e os dias de reabastecimento, de modo que alguma falta é inevitável. A Tabela~\ref{tab:margem} mostra os resultados e a Tabela~\ref{tab:falta}, a falta por bacia.
+
+\begin{table}[htb]
+\centering
+\caption{Margem Equatorial: solução, limitante e intervalo por cenário}\label{tab:margem}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & A: Belém e Natal & B: A + Ilha do Medo & C: A + Fortaleza \\
+\midrule
+Melhor solução ($\W$) & 42 & 36 & 35 \\
+Relaxação estendida & 23,77 & 21,06 & 21,54 \\
+Limitante inferior & 24 & 22 & 22 \\
+Variáveis da relaxação (milhões) & 1,41 & 1,88 & 1,89 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores. LNS de 60 minutos em cada cenário.}
+\end{table}
+
+\begin{table}[htb]
+\centering
+\caption{Dias sem cobertura por bacia na melhor solução de cada cenário}\label{tab:falta}
+\small
+\begin{tabular}{lccc}
+\toprule
+Bacia (prioridade) & A & B & C \\
+\midrule
+Foz do Amazonas (2) & 1 & 1 & 1 \\
+Pará-Maranhão (1) & 17 & 20 & 18 \\
+Barreirinhas (1) & 5 & 6 & 8 \\
+Ceará (1) & 14 & 1 & 5 \\
+Potiguar (1) & 4 & 7 & 2 \\
+\midrule
+Falta ponderada $\W$ & 42 & 36 & 35 \\
+\bottomrule
+\end{tabular}
+\fonte{Elaborada pelos autores. A Foz do Amazonas conta em dobro em $\W$.}
+\end{table}
+
+Três leituras saem das tabelas. Primeiro, a Foz do Amazonas, de prioridade dobrada, fica descoberta só um dia em todos os cenários; a falta se desloca para Pará-Maranhão, a bacia vizinha de menor prioridade, que cede navios para a Foz. Segundo, uma base intermediária resolve o Ceará: com Belém e Natal apenas, os navios que reabastecem deixam o Ceará descoberto 14 dias; com a Ilha do Medo, um dia; com Fortaleza, cinco. Na solução do cenário B, cinco navios param 14 vezes na Ilha do Medo, entre Pará-Maranhão, Barreirinhas e Ceará; no cenário C, quatro navios param sete vezes em Fortaleza. Terceiro, as duas bases rendem ganhos parecidos (de 42 para 36 ou 35, cerca de 15\%), e os limitantes de B e C são iguais (22). Com o esforço de busca empregado, o modelo não permite ordenar as duas, e o resultado deve ser lido como empate técnico. Isso é coerente com \citeonline{costa2023}, que colocaram São Luís e Fortaleza na mesma classe de preferência por critérios estratégicos; o modelo acrescenta a esse quadro uma medida de cobertura.
+
+As Figuras~\ref{fig:gantt_c} e \ref{fig:mapa_c} mostram a melhor solução do cenário C. A carta usa a simbologia da norma MIL-STD-2525E para navios e bases; as setas seguem pelo mar apenas para leitura, pois o modelo calcula os trânsitos pela distância ortodrômica.
+
+\begin{figure}[htb]
+\centering
+\caption{Cronograma da melhor solução do cenário C, Margem Equatorial com Fortaleza ($\W = 35$)}\label{fig:gantt_c}
+\includegraphics[width=\textwidth]{figuras/gantt_margem_C.pdf}
+\fonte{Elaborada pelos autores.}
+\end{figure}
+
+\begin{sidewaysfigure}
+\centering
+\caption{Carta de itinerários da melhor solução do cenário C}\label{fig:mapa_c}
+\includegraphics[width=0.95\textheight]{figuras/mapa_margem_C.pdf}
+\fonte{Elaborada pelos autores, com litoral do Natural Earth e símbolos do milsymbol. Limites das áreas aproximados; ``$\times n$'' indica quantas vezes o trecho se repete.}
+\end{sidewaysfigure}
+
+\subsection{Aplicabilidade e limitações}
+
+O método responde a perguntas que o planejamento manual não responde com números: quanto da área fica descoberta com a frota disponível, onde a falta se concentra, quanto uma base, um navio ou o adiamento de uma docagem mudam a cobertura, e quão longe o plano está do melhor possível. Cada cenário da Margem Equatorial levou cerca de uma hora de busca e alguns minutos de limitante numa estação de trabalho, prazo compatível com o ciclo de planejamento. Com dados reais, o mesmo código pode rodar em ambiente da Marinha, sem conexão externa, pois depende apenas de Julia, JuMP e de um resolvedor de programação linear e inteira.
+
+As limitações são as seguintes. Os dados são ilustrativos, e as conclusões sobre as bases valem para eles. O modelo é determinístico: não trata mau tempo, avarias imprevistas nem a necessidade de reagir a contatos. A cobertura de uma área é representada por um ponto, sem a geometria da patrulha dentro dela. Por fim, o intervalo entre solução e limitante continua grande (29 a 70 na referência, 22 a 35 no cenário C). As soluções podem ser ótimas; o que falta é prová-lo. Uma consequência prática é que, quando dois cenários diferem por menos que esse intervalo, como B e C, a diferença deve ser confirmada com mais busca ou com limitantes mais fortes antes de embasar uma decisão.
+
+% ================================================================ 5
+\section{Conclusões}
+
+O trabalho atingiu os objetivos propostos. O problema da matriz de sincronização de meios foi formulado como programação inteira sobre uma rede espaço-tempo que incorpora trânsitos, autonomia e janelas de manutenção de uma frota heterogênea. A matheurística LNS produziu as melhores soluções, reduzindo a falta de cobertura da instância de referência de 93, obtida pelo resolvedor comercial aplicado ao modelo completo, para 70. A relaxação estendida forneceu um limitante válido de 29, produzido por um agente de inteligência artificial e aceito somente depois de regenerado e testado contra 63 soluções escondidas por um verificador independente. Esse protocolo mostra um modo de usar agentes de código em otimização sem depender da confiança no raciocínio deles.
+
+Na Margem Equatorial, o modelo mostrou que uma base intermediária entre Belém e Natal reduz a falta de cobertura em cerca de 15\%, quase toda na Bacia do Ceará, e que Fortaleza e a Ilha do Medo têm efeito equivalente com a frota considerada. Mostrou também que a prioridade dada à Foz do Amazonas é paga pela Bacia do Pará-Maranhão. São resultados que um planejador pode usar para discutir a distribuição de navios e o apoio logístico na região, e que dialogam com estudos de localização de bases da própria Marinha.
+
+O intervalo entre solução e limitante está na atribuição diária de navios às regiões do Norte, como mostrou o experimento de fixação. Os próximos passos são: certificar o limitante em aritmética exata \cite{neumaier2004,cheung2017,szeider2026}; desenvolver um \textit{branch-and-price} que ramifique em decisões agregadas de presença por região, na linha de \citeonline{chircop2022}; e aplicar o método a dados reais, em ambiente da Marinha, com a participação de quem planeja a operação.
+
+% ---------------------------------------------------------------- declarações
+\section*{Declaração de uso de inteligência artificial}
+O agente de código Claude Code (modelo Claude Opus 5.5, Anthropic) foi usado na implementação dos experimentos, na construção da relaxação estendida descrita na Seção 3.5 e no apoio à redação. Os resultados foram conferidos pelos procedimentos descritos no texto, e os autores revisaram o conteúdo e por ele respondem.
+
+\postextual
+\bibliography{referencias}
+
+\end{document}

@@ -1,0 +1,158 @@
+Version identifier: 22.1.1.0 | 2022-11-27 | 9160aff4d
+CPXPARAM_TimeLimit                               300
+CPXPARAM_MIP_Tolerances_MIPGap                   0.01
+1 of 1 MIP starts provided solutions.
+MIP start 'm6' defined initial solution with objective 586.1120.
+Tried aggregator 4 times.
+MIP Presolve eliminated 278 rows and 3386 columns.
+MIP Presolve modified 6892 coefficients.
+Aggregator did 234 substitutions.
+Reduced MIP has 10977 rows, 86473 columns, and 312400 nonzeros.
+Reduced MIP has 85461 binaries, 301 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.23 sec. (262.94 ticks)
+Tried aggregator 2 times.
+Detecting symmetries...
+MIP Presolve eliminated 2 rows and 4 columns.
+MIP Presolve modified 79 coefficients.
+Aggregator did 4 substitutions.
+Reduced MIP has 10971 rows, 86465 columns, and 312056 nonzeros.
+Reduced MIP has 85986 binaries, 479 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.17 sec. (196.07 ticks)
+Probing fixed 1436 vars, tightened 0 bounds.
+Probing time = 0.23 sec. (65.88 ticks)
+Clique table members: 241496.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 32 threads.
+Root relaxation solution time = 1.70 sec. (1961.99 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                          586.1120       11.0000            98.12%
+      0     0       16.5814  3073      586.1120       16.5814       47   97.17%
+*     0+    0                          556.0940       16.5814            97.02%
+      0     0       17.2889  3479      556.0940      Cuts: 37    61976   96.89%
+      0     0       17.6567  3846      556.0940      Cuts: 27    73499   96.82%
+      0     0       17.8471  3558      556.0940  ZeroHalf: 31    84044   96.79%
+*     0+    0                          543.0900       17.8471            96.71%
+      0     0       18.1513  3794      543.0900      Cuts: 47    97280   96.66%
+      0     0       18.2684  4350      543.0900  ZeroHalf: 18   102120   96.64%
+Detecting symmetries...
+      0     0       18.5914  4767      543.0900  ZeroHalf: 19   104242   96.58%
+      0     0       18.5916  4102      543.0900  ZeroHalf: 13   104967   96.58%
+      0     0       18.6209  4459      543.0900  ZeroHalf: 18   109783   96.57%
+      0     0       18.6898  4646      543.0900  ZeroHalf: 14   116245   96.56%
+      0     0       18.7644  4911      543.0900   ZeroHalf: 4   116885   96.54%
+      0     0       18.7783  4744      543.0900   ZeroHalf: 6   118462   96.54%
+      0     0       18.7784  4608      543.0900   ZeroHalf: 4   119039   96.54%
+      0     0       18.7786  4828      543.0900   ZeroHalf: 9   120860   96.54%
+      0     0       18.7786  4855      543.0900   ZeroHalf: 4   121003   96.54%
+Heuristic still looking.
+Detecting symmetries...
+      0     2       18.7786  4855      543.0900       18.7786   121003   96.54%
+Elapsed time = 193.38 sec. (280328.56 ticks, tree = 0.02 MB, solutions = 3)
+      1     3       18.7786  4754      543.0900       18.7786   151413   96.54%
+      3     5       18.7786  4963      543.0900       18.7786   152609   96.54%
+      4     6       18.7817  4563      543.0900       18.7786   156956   96.54%
+      5     7       18.8679  4771      543.0900       18.7786   159660   96.54%
+      6     6       18.9153  4685      543.0900       18.7786   163014   96.54%
+      7     3       18.7793  4710      543.0900       18.7786   158235   96.54%
+      8     9       19.0027  4919      543.0900       18.7786   178256   96.54%
+      9     8       18.8682  4485      543.0900       18.7786   175217   96.54%
+     10    11       19.0033  4784      543.0900       18.7786   226694   96.54%
+     11     4       18.7802  4052      543.0900       18.7786   162909   96.54%
+Elapsed time = 246.44 sec. (352546.38 ticks, tree = 0.02 MB, solutions = 3)
+     12    13       19.0035  4710      543.0900       18.7786   247818   96.54%
+     13    10       18.8685  4752      543.0900       18.7786   221473   96.54%
+     15     7       18.8680  4833      543.0900       18.7786   159514   96.54%
+     16    15       19.0037  5148      543.0900       18.7786   265126   96.54%
+     18    14       18.8697  4354      543.0900       18.7786   265079   96.54%
+     19     9       19.0032  4207      543.0900       18.7786   190111   96.54%
+*    20+    6                          543.0880       18.7786            96.54%
+*    20+    9                          528.0890       18.7786            96.44%
+     20    17       18.8692  4258      528.0890       18.7786   299207   96.44%
+     21    21       18.8701  4523      528.0890       18.7793   323806   96.44%
+     23    25       19.0034  4758      528.0890       18.7793   355122   96.44%
+Partida: modelo compacto
+Arcos: 89373 | Variáveis: 90093 | Restrições: 11489
+  relax-and-fix dias 1–30: objetivo 85.38
+  relax-and-fix dias 31–60: objetivo 1713.19
+  relax-and-fix dias 61–90: objetivo 541.0
+  relax-and-fix dias 91–120: objetivo 552.1
+  relax-and-fix dias 121–150: objetivo 567.58
+  relax-and-fix dias 151–180: objetivo 586.11
+Status: TIME_LIMIT | Objetivo: 528.089 | Gap: 96.44%
+Arcos: 89373 | Variáveis: 90093 | Restrições: 11489
+LNS: partida 528.089
+  [1] Fragata A + Fragata B: 385.085 * (16.3 s)
+  [1] Fragata A + Corveta A: 279.076 * (60.2 s)
+  [1] Fragata B + Corveta A: 272.074 * (60.2 s)
+
+Clique cuts applied:  2
+Zero-half cuts applied:  66
+Lift and project cuts applied:  2
+Gomory fractional cuts applied:  7
+
+Root node processing (before b&c):
+  Real time             =  193.02 sec. (280251.94 ticks)
+Parallel b&c, 32 threads:
+  Real time             =  107.33 sec. (108803.20 ticks)
+  Sync time (average)   =   66.12 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =  300.34 sec. (389055.14 ticks)
+  [1] Fragata A + NPa A: 183.076 * (60.5 s)
+  [1] Fragata B + NPa A: 183.076 (60.2 s)
+  [1] Corveta A + NPa A: 177.077 * (60.2 s)
+  [1] Fragata A + NPa B: 130.079 * (60.3 s)
+  [1] Fragata B + NPa B: 130.079 (60.2 s)
+  [1] Corveta A + NPa B: 128.082 * (60.2 s)
+  [1] NPa A + NPa B: 128.081 * (60.2 s)
+  [1] Fragata A + NaPaOc A: 103.078 * (60.5 s)
+  [1] Fragata B + NaPaOc A: 103.078 (2.9 s)
+  [1] Corveta A + NaPaOc A: 103.078 (43.9 s)
+  [1] NPa A + NaPaOc A: 103.078 (60.2 s)
+  [1] NPa B + NaPaOc A: 96.077 * (19.0 s)
+  [1] Fragata A + Fragata B: 93.078 * (16.5 s)
+  [1] Fragata A + Corveta A: 88.078 * (60.4 s)
+  [1] Fragata B + Corveta A: 85.08 * (3.6 s)
+  [1] Fragata A + NPa A: 85.08 (60.2 s)
+  [1] Fragata B + NPa A: 85.08 (60.5 s)
+  [1] Corveta A + NPa A: 85.08 (60.2 s)
+  [1] Fragata A + NPa B: 83.08 * (60.5 s)
+  [1] Fragata B + NPa B: 82.079 * (19.3 s)
+  [1] Corveta A + NPa B: 82.079 (60.4 s)
+  [1] NPa A + NPa B: 82.079 (60.2 s)
+  [1] Fragata A + NaPaOc A: 82.079 (2.6 s)
+  [1] Fragata B + NaPaOc A: 82.079 (1.0 s)
+  [1] Corveta A + NaPaOc A: 82.079 (1.5 s)
+  [1] NPa A + NaPaOc A: 82.079 (60.2 s)
+  [1] NPa B + NaPaOc A: 82.079 (2.7 s)
+  [1] Fragata A + Fragata B: 82.078 * (4.9 s)
+  [1] Fragata A + Corveta A: 82.078 (60.2 s)
+  [1] Fragata B + Corveta A: 82.078 (1.9 s)
+  [1] Fragata A + NPa A: 82.078 (60.5 s)
+  [1] Fragata B + NPa A: 82.078 (60.2 s)
+  [1] Corveta A + NPa A: 82.078 (60.2 s)
+  [1] Fragata A + NPa B: 80.078 * (60.3 s)
+  [1] Fragata B + NPa B: 80.078 (35.4 s)
+  [1] Corveta A + NPa B: 80.078 (60.1 s)
+  [1] NPa A + NPa B: 80.078 (60.2 s)
+  [1] Fragata A + NaPaOc A: 80.078 (2.5 s)
+  [1] Fragata B + NaPaOc A: 79.077 * (1.2 s)
+  [1] Corveta A + NaPaOc A: 79.077 (1.6 s)
+  [1] NPa A + NaPaOc A: 79.077 (56.1 s)
+LNS: final 79.077 em 1800.0 s
+
+Cobertura por área:
+4×7 DataFrame
+ Row │ Area                 Cobertura_exigida  Prioridade  Dias_meio_exigidos  Dias_meio_cumpridos  Percentual  Dias_sem_cobertura_total
+     │ String               Int64              Int64       Int64               Int64                Float64     Int64
+─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │ Foz do Amazonas                      1           2                 180                  158        87.8                        22
+   2 │ Fernando de Noronha                  1           1                 180                  172        95.6                         8
+   3 │ Bacia de Campos                      2           3                 360                  357        99.2                         2
+   4 │ Bacia de Santos                      1           2                 180                  171        95.0                         9
+
+Saídas em: C:\Users\porin\OneDrive\Documentos\Obsidian Vault\Zettelkasten\Pesquisa Operacional\Modelagem\Modelagem - matriz de sincronização de meios\variantes\fortaleza_aratu\resultados\lns
