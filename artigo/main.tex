@@ -87,7 +87,7 @@ O objetivo geral é desenvolver e avaliar um método de otimização para constr
 
 \subsection{O problema e os dados}
 
-O horizonte de planejamento tem $T$ dias. Cada navio $s$ tem velocidade de avanço (SOA, em nós), autonomia $E_s$ (número máximo de dias de mar seguidos), posição no dia inicial e uma lista de manutenções obrigatórias: Período de Manutenção Atracado (PMA, 14 dias), Período de Docagem Rápido (PDR, 21 dias) ou Período de Manutenção Geral (PMG, 60 dias), cada uma com base e janela de início. Um dia atracado em base reabastece o navio por completo. Cada área de patrulha $a$ exige $\text{cob}_a$ navios ao mesmo tempo e tem prioridade $p_a$. O tempo de trânsito do navio $s$ entre os locais $i$ e $j$ é
+O horizonte de planejamento tem $T$ dias. Cada navio $s$ tem velocidade de avanço (SOA, em nós), autonomia $E_s$ (número máximo de dias de mar seguidos), posição no dia inicial e uma lista de manutenções obrigatórias: Período de Manutenção Atracado (PMA, 14 dias), Período de Docagem Rápido (PDR, 21 dias) ou Período de Manutenção Geral (PMG, 60 dias), cada uma com base e janela de início. Um dia atracado em base reabastece o navio por completo. Cada área de patrulha $a$ exige $\text{cob}_a$ navios ao mesmo tempo e tem prioridade $p_a \ge 1$, que é o peso da área: quanto maior $p_a$, mais importante a área. O tempo de trânsito do navio $s$ entre os locais $i$ e $j$ é
 \begin{equation}
 \tau^s_{ij} = \max\left\{1,\ \left\lceil \frac{d_{ij}}{24\,\text{SOA}_s} \right\rceil\right\},
 \end{equation}
